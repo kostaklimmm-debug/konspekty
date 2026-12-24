@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Климахин Константин — Портфолио конспектов</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    button:hover, .btn-link:hover {
+      background: var(--surface-hover);
+    }
+
+    button.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      font-weight: 600;
+    }
+
+    .btn-add:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .card-subject {
+      font-size: 0.8rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-small {
+      padding: 4px 10px;
+      font-size: 0.8rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      width: 100%;
+      max-width: 650px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .modal-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Климахин Константин</h1>
+      <p>Личный архив учебных конспектов, докладов и шпаргалок</p>
+      <span class="badge">Ученик 9 «Б» класса</span>
+    </header>
+
+    <div class="controls">
+      <div class="filters" id="filters">
+        <button class="active" data-filter="Все">Все</button>
+        <button data-filter="Технология">Технология</button>
+        <button data-filter="История">История</button>
+        <button data-filter="Обществознание">Обществознание</button>
+        <button data-filter="Геометрия">Геометрия</button>
+        <button data-filter="Другое">Другое</button>
+      </div>
+      <button class="btn-add" onclick="openAddModal()">+ Добавить конспект</button>
+    </div>
+
+    <div class="grid" id="notesGrid"></div>
+
+    <footer>
+      © 2026 Климахин Константин • Сделано для удобной подготовки к урокам
+    </footer>
+  </div>
+
+  <!-- Модальное окно добавления -->
+  <div class="modal" id="addModal">
+    <div class="modal-content">
+      <h2>Новый конспект</h2>
+      <div class="form-group">
+        <label>Предмет</label>
+        <select id="noteSubject">
+          <option value="Технология">Технология</option>
+          <option value="История">История</option>
+          <option value="Обществознание">Обществознание</option>
+          <option value="Геометрия">Геометрия</option>
+          <option value="Другое">Другое</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Тема конспекта</label>
+        <input type="text" id="noteTitle" placeholder="Например: Органы государственной власти РФ" />
+      </div>
+      <div class="form-group">
+        <label>Текст конспекта</label>
+        <textarea id="noteContent" placeholder="Краткие тезисы, определения или формулы..."></textarea>
+      </div>
+      <div class="modal-buttons">
+        <button onclick="closeModal('addModal')">Отмена</button>
+        <button class="btn-add" onclick="saveNote()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно просмотра -->
+  <div class="modal" id="viewModal">
+    <div class="modal-content">
+      <div class="card-subject" id="viewSubject"></div>
+      <h2 id="viewTitle"></h2>
+      <p id="viewContent" style="white-space: pre-line; color: var(--text); margin: 16px 0; font-size: 0.95rem;"></p>
+      <div class="modal-buttons">
+        <a id="viewPdfLink" class="btn-link" href="#" download style="display: none;">Скачать PDF</a>
+        <button onclick="closeModal('viewModal')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultNotes = [
+      {
+        id: 101,
+        subject: "Технология",
+        title: "3D-технологии и аддитивное производство",
+        pdfFile: "Konspekt_3D_tehnologii_Klimakhin.pdf",
+        content: `3D-технологии — совокупность методов создания трехмерных цифровых моделей и их воплощения в реальные физические объекты.
+
+1. Три кита 3D-технологий:
+• 3D-моделирование — создание цифровой объемной модели в программах (Blender, Компас-3D, Tinkercad, Fusion 360).
+• 3D-сканирование — перевод реального объекта в цифровую 3D-модель с помощью лазера или оптических датчиков.
+• 3D-печать (аддитивное производство) — послойное выращивание изделия на 3D-принтере по цифровой модели.
+
+2. Этапы создания изделия на 3D-принтере:
+• Создание модели: проектирование в CAD-программе или сканирование, экспорт в формат .stl или .obj.
+• Слайсинг (нарезка): нарезка модели в слайсере (Cura, PrusaSlicer) на горизонтальные слои и перевод в G-код.
+• Печать: послойное формирование объекта.
+• Постобработка: удаление поддержек, шлифовка, склейка или покраска.
+
+3. Основные технологии 3D-печати:
+• FDM (послойное наплавление) — расплавленная пластиковая нить (PLA, ABS, PETG) выдавливается через сопло. Применяется в учебе, прототипах и быту.
+• SLA / DLP (стереолитография) — жидкая фотополимерная смола затвердевает под УФ-лазером. Применяется в стоматологии и ювелирном деле.
+• SLS / SLM (лазерное спекание / плавление) — лазер спекает порошки (полиамид, титан, сталь). Применяется в авиации, космосе и протезировании.
+
+4. Плюсы и минусы:
+• Плюсы: минимум отходов, сложная геометрия деталей, высокая скорость прототипирования.
+• Минусы: низкая скорость при крупном серийном производстве, слоистость (анизотропия), ограничения размеров камеры принтера.
+
+5. Где применяются:
+• Медицина (протезы, коронки, биопечать), строительство (печать домов бетоном), промышленность, космос, кино и дизайн.`,
+        date: "9 «Б» класс"
+      },
+      {
+        id: 102,
+        subject: "Технология",
+        title: "Аддитивные технологии (3D-печать)",
+        pdfFile: "Konspekt_Additivnye_tehnologii_Klimakhin.pdf",
+        content: `Аддитивные технологии (от англ. add — «добавлять») — метод создания физических объектов путем послойного добавления материала на основе цифровой 3D-модели. В отличие от точения или фрезерования, материал не удаляется из заготовки, а наращивается слой за слоем.
+
+1. Краткая история развития:
+• 1984–1986 гг.: Чак Халл изобрел стереолитографию (SLA), первый 3D-принтер и формат файлов .stl.
+• 1988–1989 гг.: Скотт Крамп запатентовал технологию FDM, а Карл Декард — лазерное спекание SLS.
+• 2005 г.: запуск открытого проекта RepRap, сделавшего настольные 3D-принтеры массовыми.
+
+2. Этапы аддитивного производства:
+• 3D-моделирование или сканирование (форматы .stl, .obj).
+• Слайсинг: разбиение модели на слои, добавление поддержек и генерация G-кода.
+• Выращивание изделия (печать) слой за слоем.
+• Постобработка: удаление поддержек, шлифовка, химическое сглаживание или термообработка.
+
+3. Виды технологий и материалы:
+• FDM / FFF — термопластики в виде нити (PLA, ABS, PETG, Nylon, TPU).
+• SLA / DLP — жидкие фотополимерные смолы.
+• SLS — полимерные порошки (полиамид, полистирол).
+• SLM / DMLS — металлические порошки (титан, алюминий, сталь, кобальт-хром).
+• Строительная 3D-печать — цементно-песчаные бетонные смеси.
+
+4. Преимущества и недостатки:
+• Преимущества: безотходное производство (КИМ до 95–98%), свобода геометрии, быстрый запуск без пресс-форм, индивидуальные изделия.
+• Недостатки: низкая скорость на больших сериях, анизотропия прочности между слоями, ограничение габаритов, высокая цена промышленных порошков.
+
+5. Сферы применения:
+• Машиностроение и космонавтика (форсунки двигателей, лопатки турбин), медицина (титановые эндопротезы, элайнеры), образование и робототехника.`,
+        date: "9 «Б» класс"
+      },
+      {
+        id: 1,
+        subject: "История",
+        title: "Иран в XX веке: план-конспект",
+        content: "• До 1935 года страна называлась Персией.
+• Основные этапы модернизации и политических изменений в XX веке.
+• Подготовлено для выступления на уроке истории.",
+        date: "9 «Б» класс"
+      },
+      {
+        id: 2,
+        subject: "Обществознание",
+        title: "Органы государственной власти РФ",
+        content: "• Президент РФ — глава государства (не относится ни к одной ветви власти).
+• Законодательная власть: Федеральное Собрание (Совет Федерации и Госдума).
+• Исполнительная власть: Правительство РФ.
+• Судебная власть: Конституционный и Верховный суды.",
+        date: "9 «Б» класс"
+      },
+      {
+        id: 4,
+        subject: "Геометрия",
+        title: "Окружность, хорды и касательные",
+        content: "• Радиус, проведенный в точку касания, перпендикулярен касательной.
+• Отрезки касательных, проведенные из одной точки, равны.
+• Вписанный угол равен половине дуги, на которую он опирается.",
+        date: "9 «Б» класс"
+      }
+    ];
+
+    let notes = JSON.parse(localStorage.getItem("kostya_notes_v2")) || defaultNotes;
+    let currentFilter = "Все";
+
+    function renderNotes() {
+      const grid = document.getElementById("notesGrid");
+      grid.innerHTML = "";
+
+      const filtered = currentFilter === "Все"
+        ? notes
+        : notes.filter(n => n.subject === currentFilter);
+
+      filtered.forEach(note => {
+        const shortText = note.content.length > 115
+          ? note.content.slice(0, 115) + "..."
+          : note.content;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-subject">${note.subject}</div>
+            <h3>${note.title}</h3>
+            <p>${shortText}</p>
+          </div>
+          <div class="card-footer">
+            <span>${note.date}</span>
+            <div class="card-actions">
+              <button class="btn-small" onclick="viewNote(${note.id})">Открыть</button>
+              <button class="btn-small" onclick="deleteNote(${note.id})">✕</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      if (e.target.tagName === "BUTTON") {
+        document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+        e.target.classList.add("active");
+        currentFilter = e.target.dataset.filter;
+        renderNotes();
+      }
+    });
+
+    function openAddModal() {
+      document.getElementById("addModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function saveNote() {
+      const subject = document.getElementById("noteSubject").value;
+      const title = document.getElementById("noteTitle").value.trim();
+      const content = document.getElementById("noteContent").value.trim();
+
+      if (!title || !content) {
+        alert("Заполни тему и текст конспекта!");
+        return;
+      }
+
+      const newNote = {
+        id: Date.now(),
+        subject,
+        title,
+        content,
+        date: new Date().toLocaleDateString("ru-RU")
+      };
+
+      notes.unshift(newNote);
+      localStorage.setItem("kostya_notes_v2", JSON.stringify(notes));
+
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("noteContent").value = "";
+      closeModal("addModal");
+      renderNotes();
+    }
+
+    function viewNote(id) {
+      const note = notes.find(n => n.id === id);
+      if (!note) return;
+      document.getElementById("viewSubject").textContent = note.subject;
+      document.getElementById("viewTitle").textContent = note.title;
+      document.getElementById("viewContent").textContent = note.content;
+
+      const pdfBtn = document.getElementById("viewPdfLink");
+      if (note.pdfFile) {
+        pdfBtn.href = note.pdfFile;
+        pdfBtn.style.display = "inline-flex";
+      } else {
+        pdfBtn.style.display = "none";
+      }
+
+      document.getElementById("viewModal").classList.add("open");
+    }
+
+    function deleteNote(id) {
+      if (confirm("Удалить этот конспект?")) {
+        notes = notes.filter(n => n.id !== id);
+        localStorage.setItem("kostya_notes_v2", JSON.stringify(notes));
+        renderNotes();
+      }
+    }
+
+    renderNotes();
+  </script>
+</body>
+</html>
